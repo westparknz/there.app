@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  THERE's interface is a plain, contemporary consumer app: real event
+  photography does the visual work, type is a single readable sans, colour
+  stays restrained to the palette below, and corners are rounded like any
+  app people use every day. Nothing here is decorative for its own sake.
+*/
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-community: var(--community);
+  --color-community-foreground: var(--community-foreground);
+  --color-archive: var(--archive);
+  --color-archive-foreground: var(--archive-foreground);
+  --color-dust: var(--dust);
+  --color-concrete: var(--concrete);
+  --color-white: var(--white);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* A normal, contemporary rounded-corner scale — not the sharp 0px
+     "archive" system from the previous editorial pass. */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+:root,
+.dark {
+  --background: #f5f4f0; /* paper */
+  --foreground: #181818; /* ink */
+  --white: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #181818;
+  --popover: #ffffff;
+  --popover-foreground: #181818;
+  --brand: #e8492f; /* participation accent — Interested/Going/I was THERE, primary actions */
+  --brand-foreground: #ffffff;
+  --community: #1f9d63; /* THERE's second accent — signals the community itself validated something (Community Pick, Community Submitted). Never used for actions. */
+  --community-foreground: #ffffff;
+  --archive: #050505;
+  --archive-foreground: #ffffff;
+  --dust: #d5d4cf;
+  --concrete: #8a8984;
+  --primary: #e8492f;
+  --primary-foreground: #ffffff;
+  --secondary: #ededeb;
+  --secondary-foreground: #181818;
+  --muted: #ededeb;
+  --muted-foreground: #6b6a66;
+  --accent: #ededeb;
+  --accent-foreground: #181818;
+  --destructive: #c73e2e;
+  --destructive-foreground: #ffffff;
+  --border: #e2e0da;
+  --input: #e2e0da;
+  --ring: #e8492f;
+  --chart-1: #e8492f;
+  --chart-2: #8a8984;
+  --chart-3: #181818;
+  --chart-4: #d5d4cf;
+  --chart-5: #ededeb;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #181818;
+  --sidebar-primary: #e8492f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ededeb;
+  --sidebar-accent-foreground: #181818;
+  --sidebar-border: #e2e0da;
+  --sidebar-ring: #e8492f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+  }
+  ::selection {
+    background-color: var(--brand);
+    color: var(--brand-foreground);
+  }
+}
+
+@layer utilities {
+  /* Numerals that must line up — attendance counts, dates, list positions. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

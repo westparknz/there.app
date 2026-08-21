@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack)",
+      "Bash(npx --yes create-next-app@latest there-app --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack)",
+      "Bash(npx tsc *)",
+      "Bash(curl -s \"https://api.github.com/repos/davila7/claude-code-templates/contents/\")",
+      "Bash(python3 -c \"import json,sys; data=json.load\\(sys.stdin\\); [print\\(d['type'], d['name']\\) for d in data]\")",
+      "WebFetch(domain:unsplash.com)",
+      "Skill(fewer-permission-prompts)",
+      "Skill(fewer-permission-prompts:*)"
+    ]
+  }
+}
