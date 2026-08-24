@@ -24,7 +24,7 @@ export function LivingEventMasonry({
   className?: string;
 }) {
   return (
-    <div className={cn("columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4", className ?? "px-4 md:px-[52px]")}>
+    <div className={cn("columns-1 gap-4 sm:columns-2 md:columns-3 lg:columns-4", className ?? "px-4 md:px-[52px]")}>
       {events.map((event) => (
         <LivingEventTile
           key={event.id}

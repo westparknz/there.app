@@ -23,16 +23,20 @@ const KM_OPTIONS = [5, 10, 25];
  * what `/` leads with; `/discover` is the separate, deliberate
  * search/browse experience for "help me find something."
  *
- * Native CSS scroll-snap does the heavy lifting: touch swipe and trackpad
- * horizontal scroll both work for free, and each panel is its own
- * overflow-y-auto element, so the browser keeps each feed's vertical
- * scroll position automatically since nothing ever unmounts when you
- * switch — all three stay alive underneath.
+ * Panels flow with the natural page scroll (no boxed-in, fixed-height
+ * scroll trap) — that reads as spacious rather than "cordoned off,"
+ * especially on a phone screen. The tradeoff: independent scroll position
+ * per feed isn't free from the browser anymore, so it's tracked explicitly
+ * below (continuously recorded per active tab, restored on switch) —
+ * still works for both tab-click and swipe, just via a few lines of JS
+ * instead of the DOM doing it automatically.
  */
 export function HomeFeedTabs({ venues }: { venues: Venue[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [km, setKm] = useState(10);
+  const scrollPositions = useRef<number[]>([0, 0, 0]);
+  const prevIndexRef = useRef(0);
 
   const communityEvents = getCommunityFeed();
   const friendsEvents = getFriendsFeed();
@@ -42,6 +46,8 @@ export function HomeFeedTabs({ venues }: { venues: Venue[] }) {
     trackRef.current?.scrollTo({ left: index * trackRef.current.clientWidth, behavior: "smooth" });
   }
 
+  // Detect the active feed from horizontal scroll position, whether it
+  // changed via a tab click or a swipe/trackpad gesture.
   useEffect(() => {
     const el = trackRef.current;
     if (!el) return;
@@ -60,6 +66,23 @@ export function HomeFeedTabs({ venues }: { venues: Venue[] }) {
       cancelAnimationFrame(raf);
     };
   }, []);
+
+  // Continuously remember how far down the page is while a given feed is active.
+  useEffect(() => {
+    function onWindowScroll() {
+      scrollPositions.current[activeIndex] = window.scrollY;
+    }
+    window.addEventListener("scroll", onWindowScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onWindowScroll);
+  }, [activeIndex]);
+
+  // The moment the active feed actually changes, snap the page back to
+  // that feed's own remembered position (0 the first time it's visited).
+  useEffect(() => {
+    if (prevIndexRef.current === activeIndex) return;
+    prevIndexRef.current = activeIndex;
+    window.scrollTo({ top: scrollPositions.current[activeIndex], behavior: "instant" });
+  }, [activeIndex]);
 
   return (
     <div>
@@ -102,17 +125,17 @@ export function HomeFeedTabs({ venues }: { venues: Venue[] }) {
 
       <div
         ref={trackRef}
-        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex items-start snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <div className="h-[calc(100dvh-320px)] min-h-[420px] w-full shrink-0 snap-start overflow-y-auto overscroll-contain pb-8">
+        <div className="w-full shrink-0 snap-start pb-8">
           <LivingEventMasonry events={communityEvents} showTrending />
         </div>
 
-        <div className="h-[calc(100dvh-320px)] min-h-[420px] w-full shrink-0 snap-start overflow-y-auto overscroll-contain pb-8">
+        <div className="w-full shrink-0 snap-start pb-8">
           <LivingEventMasonry events={friendsEvents} getReason={friendReason} />
         </div>
 
-        <div className="h-[calc(100dvh-320px)] min-h-[420px] w-full shrink-0 snap-start overflow-y-auto overscroll-contain pb-8">
+        <div className="w-full shrink-0 snap-start pb-8">
           <div className="mb-3 flex items-center gap-2 px-4 md:px-[52px]">
             <span className="text-xs font-medium text-muted-foreground">Within</span>
             {KM_OPTIONS.map((option) => (
